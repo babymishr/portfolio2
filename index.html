@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Bebee Kumari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom scroll margin for fixed header */
+        section {
+            scroll-margin-top: 6rem;
+        }
+
+        /* Custom primary color for the theme */
+        :root {
+            --primary-color: #00d1b2;
+            /* Teal/Turquoise */
+            --secondary-bg: #1e293b;
+            /* Slate-800 */
+        }
+
+        /* Custom styles for the Skills grid hover effect */
+        .skill-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 209, 178, 0.1), 0 4px 6px -2px rgba(0, 209, 178, 0.05);
+        }
+
+        /* Custom styles for the Timeline effect */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #374151;
+            /* Gray-700 */
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            z-index: 10;
+        }
+    </style>
+    <script>
+        // Custom Tailwind config to use CSS variables easily
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': 'var(--primary-color)',
+                        'secondary-bg': 'var(--secondary-bg)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-primary hover:text-white transition duration-300">
+                Bebee<span class="text-white">Kumari</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-primary transition duration-300">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-primary transition duration-300">About</a>
+                <a href="#education" class="text-gray-300 hover:text-primary transition duration-300">Education</a>
+                <a href="#experience" class="text-gray-300 hover:text-primary transition duration-300">Experience</a>
+                <a href="#skills" class="text-gray-300 hover:text-primary transition duration-300">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-primary transition duration-300">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-primary transition duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-btn"
+                class="md:hidden p-2 rounded-lg text-gray-300 hover:text-primary focus:outline-none">
+                <svg data-lucide="menu" class="w-6 h-6"></svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800">
+            <a href="#home"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Home</a>
+            <a href="#about"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">About</a>
+            <a href="#education"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Education</a>
+            <a href="#experience"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Experience</a>
+            <a href="#skills"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Skills</a>
+            <a href="#projects"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Projects</a>
+            <a href="#contact"
+                class="block py-3 px-4 text-gray-300 hover:bg-gray-800 hover:text-primary transition duration-300"
+                onclick="closeMenu()">Contact</a>
+        </div>
+    </header>
+
+    <main class="pt-24">
+
+        <section id="home"
+            class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-32 flex flex-col md:flex-row items-center justify-between min-h-screen-minus-nav">
+            <div class="md:w-3/5 space-y-6 text-center md:text-left">
+                <p class="text-primary text-lg font-semibold tracking-wider uppercase">Hi, I'm</p>
+                <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight text-white">
+                    <span class="text-primary">Bebee</span> Kumari
+                </h1>
+                <h2 class="text-2xl sm:text-3xl text-gray-400">
+                    Frontend Developer | Community Leader
+                </h2>
+                <p class="text-gray-400 max-w-xl">
+                    I focus on building clean, user-friendly, and **responsive websites** using modern **HTML, CSS, and
+                    JavaScript**. Passionate about continuous learning and community contribution.
+                </p>
+                <div class="pt-4 flex justify-center md:justify-start space-x-4">
+                    <a href="#projects"
+                        class="px-6 py-3 bg-primary text-gray-900 font-bold rounded-lg shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.02]">
+                        View Projects
+                    </a>
+                    <a href="#contact"
+                        class="px-6 py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-gray-900 transition duration-300 transform hover:scale-[1.02]">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-2/5 mt-12 md:mt-0 flex justify-center">
+                <div
+                    class="w-64 h-64 sm:w-80 sm:h-80 bg-gray-700 rounded-full border-4 border-primary/50 flex items-center justify-center overflow-hidden">
+                    <img src="image.png" alt="Bebee Kumari Profile" class="object-cover w-full h-full">
+                </div>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+        <section id="about" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">About Me
+            </h3>
+            <div class="bg-secondary-bg p-8 rounded-xl shadow-2xl space-y-6 max-w-4xl mx-auto">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Hello! I'm **Bebee Kumari (Baby Mishra)**, a dedicated frontend developer focused on building clean,
+                    user-friendly, and responsive websites. I enjoy problem-solving, learning new technologies, and
+                    sharing knowledge by teaching coding to the community.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    My core skills include **HTML, CSS, and JavaScript**, which I use to create engaging and interactive
+                    web experiences. Currently, I am expanding my full-stack knowledge through the Navgurukul program,
+                    diving into **React, Node.js, and MongoDB**.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Beyond coding, my experience as a **House Leader and Onboarding Facilitator** has strengthened my
+                    **leadership and communication skills**, making me a valuable team player focused on collaborative
+                    success. My goal is to create impactful digital experiences while continuously expanding my
+                    expertise.
+                </p>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+        <section id="education" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">Education &
+                Training</h3>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+
+                <h4 class="text-3xl font-bold text-primary mb-6">Educational Timeline</h4>
+
+                <div
+                    class="timeline-item bg-secondary-bg p-6 rounded-xl shadow-lg border-l-4 border-primary hover:scale-[1.01] transition duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-xl font-semibold text-white">Full-Stack Web Development Course</h5>
+                        <span class="text-sm text-gray-400 font-medium">Jan 2024 – Present</span>
+                    </div>
+                    <p class="text-primary font-medium mb-2">Navgurukul, [City, State] / Remote</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Intensive program focused on **MERN/Full-Stack Web Development** and project-based learning.
+                        </li>
+                        <li>Gaining proficiency in **JavaScript, React, Node.js, and MongoDB** through practical
+                            application.</li>
+                        <li>Emphasizing **problem-solving, collaboration, and industry best practices**.</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="timeline-item bg-secondary-bg p-6 rounded-xl shadow-lg border-l-4 border-primary hover:scale-[1.01] transition duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-xl font-semibold text-white">Bachelor of Arts (B.A.) - [Your Subject/General]
+                        </h5>
+                        <span class="text-sm text-gray-400 font-medium">Current/Ongoing | [Start Year] – Present</span>
+                    </div>
+                    <p class="text-primary font-medium mb-2">B.R. Ambedkar Bihar University (BRABU), Muzaffarpur</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Pursuing a degree while simultaneously developing core technical skills in web development.
+                        </li>
+                        <li>Developing strong **analytical, research, and communication skills**.</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="timeline-item bg-secondary-bg p-6 rounded-xl shadow-lg border-l-4 border-primary hover:scale-[1.01] transition duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-xl font-semibold text-white">Higher Secondary Certificate (HSC) - 12th Pass</h5>
+                        <span class="text-sm text-gray-400 font-medium">[Year]</span>
+                    </div>
+                    <p class="text-primary font-medium mb-2">DAV Public School, Patna (Example)</p>
+                    <p class="text-gray-300">
+                        Completed secondary education with focus on Arts.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+        <section id="experience" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">Experience
+            </h3>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+
+                <h4 class="text-3xl font-bold text-primary mb-6">Key Leadership & Facilitation Roles</h4>
+
+                <div
+                    class="timeline-item bg-secondary-bg p-6 rounded-xl shadow-lg border-l-4 border-primary hover:scale-[1.01] transition duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-xl font-semibold text-white">Council Post - Onboarding Facilitator</h5>
+                        <span class="text-sm text-gray-400 font-medium">[Duration]</span>
+                    </div>
+                    <p class="text-primary font-medium mb-2">[Organization Name or Navgurukul/Community]</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Successfully **onboarded and mentored new community members**, ensuring a smooth transition
+                            and rapid integration into the group environment.</li>
+                        <li>Developed and utilized exceptional **communication and interpersonal skills** to effectively
+                            break the ice and build rapport with diverse groups of newcomers.</li>
+                        <li>Focused on understanding individual backgrounds and needs to tailor initial guidance,
+                            maximizing early engagement and comfort.</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="timeline-item bg-secondary-bg p-6 rounded-xl shadow-lg border-l-4 border-primary hover:scale-[1.01] transition duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="text-xl font-semibold text-white">House Leader (Community Management)</h5>
+                        <span class="text-sm text-gray-400 font-medium">[Duration]</span>
+                    </div>
+                    <p class="text-primary font-medium mb-2">[Organization Name or Navgurukul/Community]</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Managed and **resolved complex internal conflicts** by actively listening to all
+                            perspectives and driving consensus-based solutions.</li>
+                        <li>Demonstrated strong **leadership and motivational skills** by fostering a collaborative and
+                            supportive house culture to achieve collective goals.</li>
+                        <li>Successfully enhanced community harmony and progress by ensuring open communication and
+                            timely response to members' concerns.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+        <section id="skills" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">Technical &
+                Core Skills</h3>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mb-16">
+
+                <div class="skill-card bg-secondary-bg p-6 rounded-xl text-center border-t-4 border-primary">
+                    <svg data-lucide="layout-template" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">HTML5</h4>
+                </div>
+                <div class="skill-card bg-secondary-bg p-6 rounded-xl text-center border-t-4 border-primary">
+                    <svg data-lucide="server" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">CSS3 / Tailwind</h4>
+                </div>
+                <div class="skill-card bg-secondary-bg p-6 rounded-xl text-center border-t-4 border-primary">
+                    <svg data-lucide="database" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">JavaScript</h4>
+                </div>
+                <div class="skill-card bg-secondary-bg p-6 rounded-xl text-center border-t-4 border-primary">
+                    <svg data-lucide="cloud" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Git & GitHub</h4>
+                </div>
+                <div class="skill-card bg-secondary-bg p-6 rounded-xl text-center border-t-4 border-primary">
+                    <svg data-lucide="code" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">DSA / CP</h4>
+                </div>
+            </div>
+
+            <h4 class="text-3xl font-bold text-primary text-center mb-6 pt-8">Soft Skills & Core Competencies</h4>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="users" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Communication</h4>
+                    <p class="text-gray-400 text-sm">Adept at building rapport and clearly conveying technical concepts.
+                    </p>
+                </div>
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="lightbulb" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Problem-Solving</h4>
+                    <p class="text-gray-400 text-sm">Efficiently identifying root causes and implementing effective
+                        solutions.</p>
+                </div>
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="briefcase" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Leadership</h4>
+                    <p class="text-gray-400 text-sm">Proven ability to guide teams and drive community initiatives.</p>
+                </div>
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="clock" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Time Management</h4>
+                    <p class="text-gray-400 text-sm">Effective prioritization and timely project delivery.</p>
+                </div>
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="gantt-chart" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Teamwork & Agile</h4>
+                    <p class="text-gray-400 text-sm">Experience collaborating in dynamic and cross-functional teams.</p>
+                </div>
+                <div class="bg-secondary-bg p-6 rounded-xl text-center shadow-lg border-b-4 border-primary/50">
+                    <svg data-lucide="git-branch" class="w-8 h-8 text-primary mx-auto mb-3"></svg>
+                    <h4 class="text-xl font-semibold mb-1">Teaching & Mentoring</h4>
+                    <p class="text-gray-400 text-sm">Passion for sharing knowledge and uplifting others.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+        <section id="projects" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">
+                Projects</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div
+                    class="bg-secondary-bg rounded-xl shadow-2xl overflow-hidden hover:shadow-primary/50 transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center text-primary text-2xl">
+                        <svg data-lucide="monitor" class="w-12 h-12"></svg>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">E-commerce Platform</h4>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            A complete MERN stack e-commerce site with features like secure payments (Stripe) and
+                            complex inventory management.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">Next.js</span>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">MongoDB</span>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">Stripe</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" target="_blank"
+                                class="text-primary hover:text-white transition duration-300 flex items-center">
+                                <a href="https://polite-figolla-b0535b.netlify.app/">Live Demo K</a>
+                            </a>
+                            <a href="#" target="_blank"
+                                class="text-gray-400 hover:text-white transition duration-300 flex items-center">
+                                <svg data-lucide="github" class="w-5 h-5 mr-1"></svg> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-secondary-bg rounded-xl shadow-2xl overflow-hidden hover:shadow-primary/50 transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center text-primary text-2xl">
+                        <svg data-lucide="bar-chart" class="w-12 h-12"></svg>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Data Analytics Dashboard</h4>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            An interactive real-time dashboard built using React and powerful visualization libraries
+                            (D3.js).
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">React</span>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">D3.js</span>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 bg-primary/20 text-primary rounded-full">Node.js
+                                API</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" target="_blank"
+                                class="text-primary hover:text-white transition duration-300 flex items-center">
+                                <svg data-lucide="external-link" class="w-5 h-5 mr-1"></svg> <a href="https://68fb92cc386f739b0b694d90--dynamic-marzipan-8b2a2a.netlify.app/">Live Demo 
+                            </a>
+                            <a href="#" target="_blank"
+                                class="text-gray-400 hover:text-white transition duration-300 flex items-center">
+                                <svg data-lucide="github" class="w-5 h-5 mr-1"></svg> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+               
+                    </div>
+                </div>
+
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" target="_blank"
+                    class="px-6 py-3 border border-gray-600 text-gray-300 font-bold rounded-lg hover:bg-gray-800 transition duration-300">
+                    See All Projects on GitHub
+                </a>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-800 container mx-auto"></div>
+
+
+        <section id="contact" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h3 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary/50 inline-block pb-2">Get In Touch
+            </h3>
+
+            <div class="max-w-3xl mx-auto bg-secondary-bg p-8 rounded-xl shadow-2xl">
+               
+                <form id="contactForm" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                        <input type="text" id="name" name="name" required
+                            class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary focus:border-primary text-white">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary focus:border-primary text-white">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                            class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary focus:border-primary text-white"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full px-6 py-3 bg-primary text-gray-900 font-bold rounded-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.01]">
+                        Send Message
+                    </button>
+
+                    <div id="formMessage" class="mt-4 p-3 rounded-lg text-center hidden"></div>
+                </form>
+
+                <div class="mt-8 pt-4 border-t border-gray-700 text-center">
+                    <p class="text-gray-400 mb-3">Or connect with me on social media:</p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://github.com/" target="_blank"
+                            class="text-gray-400 hover:text-primary transition duration-300">
+                            <svg data-lucide="github" class="w-7 h-7"></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/" target="_blank"
+                            class="text-gray-400 hover:text-primary transition duration-300">
+                            <svg data-lucide="linkedin" class="w-7 h-7"></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 py-8 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Bebee Kumari. Designed and Built with Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- Navigation Logic for Mobile Menu ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function closeMenu() {
+            // Close menu and wait a moment before scrolling starts
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 100);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+
+        // --- Simple Form Submission Handler (Mock) ---
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // This is a mock success message. In reality, you'd use a service like Formspree or a backend API here.
+            formMessage.textContent = 'Message sent! I will be in touch soon (Mock submission).';
+            formMessage.classList.remove('hidden', 'bg-red-900/50', 'text-red-300');
+            formMessage.classList.add('bg-green-900/50', 'text-green-300');
+            contactForm.reset();
+
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
